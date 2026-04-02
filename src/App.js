@@ -1,23 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import StudentList from "./components/StudentList";
+import AddStudent from "./components/AddStudent";
+import "./App.css";
 
 function App() {
+
+  const [refresh, setRefresh] = useState(false);
+  const [editStudent, setEditStudent] = useState(null);
+
+  const triggerRefresh = () => {
+    setRefresh(!refresh);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+
+      <h1>🎓 Student Management System</h1>
+
+      <div className="card">
+        <AddStudent
+          editStudent={editStudent}
+          setEditStudent={setEditStudent}
+          triggerRefresh={triggerRefresh}
+        />
+      </div>
+
+      <div className="card">
+        <StudentList
+          refresh={refresh}
+          setEditStudent={setEditStudent}
+        />
+      </div>
+
     </div>
   );
 }
